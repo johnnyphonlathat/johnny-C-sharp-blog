@@ -1,4 +1,6 @@
 import { ChevronDown, Search } from "lucide-react";
+import BlogCard from "./BlogCard";
+import blogPosts from "../data/blogPosts";
 
 const categories = ["Highlight", "Cat", "Inspiration", "General"];
 
@@ -74,6 +76,20 @@ export default function ArticleSection() {
             </span>
           </label>
         </div>
+      </div>
+
+      <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+        {blogPosts.map((post) => (
+          <BlogCard
+            key={post.id}
+            image={post.image}
+            category={post.category}
+            title={post.title}
+            description={post.description}
+            author={post.author}
+            date={post.date}
+          />
+        ))}
       </div>
     </section>
   );
